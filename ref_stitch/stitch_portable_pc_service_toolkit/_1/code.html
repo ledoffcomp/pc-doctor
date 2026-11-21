@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-container":"#3491ff","primary-fixed":"#b6ebff","surface-container":"#1c2026","on-secondary-fixed":"#001b3c","surface-bright":"#353940","surface-container-highest":"#31353c","on-primary":"#003543","on-primary-fixed-variant":"#004e60","surface-container-high":"#262a31","on-tertiary-fixed-variant":"#005236","secondary-fixed":"#d5e3ff","primary-fixed-dim":"#47d6ff","inverse-primary":"#00677f","on-tertiary-fixed":"#002113","error":"#ffb4ab","tertiary-fixed-dim":"#4edea3","error-container":"#93000a","on-background":"#dfe2eb","secondary":"#a8c8ff","surface":"#10141a","surface-variant":"#31353c","surface-container-low":"#181c22","primary":"#a5e7ff","on-secondary-fixed-variant":"#004689","background":"#10141a","tertiary-fixed":"#6ffbbe","on-secondary-container":"#002955","on-error":"#690005","tertiary-container":"#48d99e","tertiary":"#69f6b9","on-tertiary":"#003824","on-primary-fixed":"#001f28","outline":"#859399","surface-dim":"#10141a","on-surface-variant":"#bbc9cf","inverse-on-surface":"#2d3137","on-primary-container":"#00566a","outline-variant":"#3c494e","inverse-surface":"#dfe2eb","on-error-container":"#ffdad6","primary-container":"#00d2ff","on-surface":"#dfe2eb","surface-container-lowest":"#0a0e14","on-secondary":"#003061","surface-tint":"#47d6ff","secondary-fixed-dim":"#a8c8ff","on-tertiary-container":"#005b3d"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"space-xl":"1.5rem",margin:"1rem",gutter:"0.75rem","space-sm":"0.375rem","space-xs":"0.25rem","space-md":"0.75rem","space-lg":"1rem"},fontFamily:{"body-sm":["Inter"],"headline-md":["Inter"],"label-md":["JetBrains Mono"],"body-md":["Inter"],"headline-sm":["Inter"],"label-sm":["JetBrains Mono"],"headline-lg":["Inter"],"body-lg":["Inter"],"label-lg":["JetBrains Mono"]},fontSize:{"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["18px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-md":["11px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"500"}],"body-md":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-sm":["15px",{lineHeight:"20px",fontWeight:"600"}],"label-sm":["10px",{lineHeight:"14px",letterSpacing:"0.05em",fontWeight:"500"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-lg":["14px",{lineHeight:"20px",fontWeight:"400"}],"label-lg":["13px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"500"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md select-none"><header class="fixed top-0 left-0 right-0 h-10 bg-surface-container-lowest z-50 flex items-center justify-between px-space-md"><div class="flex items-center gap-space-md"><img alt="TechPulse Diagnostics Logo" class="h-5 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCKPcPn2nwQL3u5nMQS8DjmRPmyMyqgzc1yFMrLH0pmYN3UuP3fuIUc4HuZ7RGyQoIc3b79A29dwD18pgWr4R2g3Axz7VyiCyTJgXll1QPX3Xx4QBzRHWDYvqK0o1v96IbbfN4cEbE7bTwKbEmTORMSzZEGpYF3gDptbhlAIDaYQvNhP2UpeqtbanGU8dhe-Uhw_bwAE6nmYxbR4jDxuwWrOjUoEZ7oaWYR96YocEP6"/><span class="font-label-md text-label-md text-on-surface tracking-wider font-semibold">TechPulse Field Engineer Pro v2.4 (Portable Edition)</span><span class="px-space-xs py-0.5 rounded bg-surface-container-high text-tertiary font-label-sm text-label-sm border border-outline-variant/30 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>PORTABLE USB RUNNING | ADMIN PRIVILEGES</span></div><div class="flex items-center"><div class="flex items-center gap-space-sm pr-space-md mr-space-md border-r border-outline-variant/30"><div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[14px]">person</span></div><span class="font-label-sm text-label-sm text-on-surface-variant">TECH_ADMIN_01</span></div><div class="flex items-center -mr-space-md"><button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[16px]">minimize</span></button><button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[14px]">crop_square</span></button><button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-error hover:text-on-error transition-colors" type="button"><span class="material-symbols-outlined text-[16px]">close</span></button></div></div></header><aside class="fixed left-0 top-10 bottom-7 w-64 bg-surface-container-lowest z-40 flex flex-col justify-between py-space-sm border-r border-outline-variant/20"><div class="flex flex-col gap-space-xs"><div class="px-space-md py-space-xs flex items-center justify-between"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Инструменты ТО</span><span class="font-label-sm text-label-sm text-tertiary font-mono">SYS:ONLINE</span></div><nav class="flex flex-col gap-0.5 px-space-xs" data-active-classes="bg-surface-container-high text-primary-container font-semibold border-l-2 border-primary-container"><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ekspress-diagnostika" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">speed</span><span class="font-body-md text-body-md">Экспресс-диагностика</span></div><span class="font-label-sm text-label-sm text-outline px-1 rounded bg-surface-container">F1</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="virusy-i-bezopasnost" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">shield</span><span class="font-body-md text-body-md">Вирусы и Безопасность</span></div><span class="font-label-sm text-label-sm text-outline px-1 rounded bg-surface-container">F2</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="drajvery-i-zhelezo" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">memory</span><span class="font-body-md text-body-md">Драйверы и Железо</span></div><span class="font-label-sm text-label-sm text-outline px-1 rounded bg-surface-container">F3</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="optimizaciya-i-chistka" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">cleaning_services</span><span class="font-body-md text-body-md">Оптимизация и Чистка</span></div><span class="font-label-sm text-label-sm text-outline px-1 rounded bg-surface-container">F4</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="set-i-soedinenie" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">lan</span><span class="font-body-md text-body-md">Сеть и Соединение</span></div><span class="font-label-sm text-label-sm text-outline px-1 rounded bg-surface-container">F5</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="otchet-klientu-pdf" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">description</span><span class="font-body-md text-body-md">Отчет клиенту (PDF)</span></div><span class="font-label-sm text-label-sm text-outline px-1 rounded bg-surface-container">F6</span></a></nav></div><div class="px-space-md py-space-sm bg-surface-container-low mx-space-xs rounded flex flex-col gap-space-xs border border-outline-variant/20"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-outline">ТЕХ-СЕССИЯ</span><span class="font-label-sm text-label-sm text-primary">#TP-9082</span></div><div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant"><span>Портативный накопитель</span><span class="text-tertiary font-mono">D: [USB 3.2]</span></div></div></aside><div class="pl-64"><main class="w-full pt-10 pb-7 min-h-screen bg-surface px-space-lg"><div class="flex flex-col w-full gap-space-md py-space-md">
+<!-- 1. ВЕРХНЯЯ ПАНЕЛЬ ЭКСПРЕСС-СТАТУСА -->
+<section class="w-full bg-surface-container-low rounded-xl p-space-lg flex flex-col xl:flex-row items-start xl:items-center justify-between gap-space-lg shadow-md relative overflow-hidden">
+<!-- Тонкий фоновый градиент телеметрии -->
+<div class="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-error/5 pointer-events-none"></div>
+<div class="flex items-center gap-space-lg z-10">
+<!-- Радиальный индикатор общего здоровья -->
+<div class="relative w-20 h-20 flex-shrink-0 flex items-center justify-center bg-surface-container-lowest rounded-full shadow-sm">
+<svg class="w-20 h-20 transform -rotate-90" viewbox="0 0 80 80">
+<circle class="text-surface-variant fill-none" cx="40" cy="40" r="34" stroke="currentColor" stroke-width="6"></circle>
+<circle class="text-secondary-container fill-none" cx="40" cy="40" r="34" stroke="currentColor" stroke-dasharray="213.6" stroke-dashoffset="57.67" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">73</span>
+<span class="font-label-sm text-label-sm text-outline">/100</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="px-2 py-0.5 rounded bg-error-container text-error font-label-sm text-label-sm flex items-center gap-1.5 font-semibold">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+            ТРЕБУЕТ ВНИМАНИЯ
+          </span>
+<span class="font-label-sm text-label-sm text-outline">ID: 0x8007000E_WARN</span>
+<span class="font-label-sm text-label-sm text-tertiary font-mono">SYS_TRIAGE_MODE</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight truncate">
+          Обнаружено 14 критических проблем конфигурации
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Остаточный свободный ресурс накопителя исчерпан, зафиксированы модификации системного планировщика задач и сторонние фоновые инжекции.
+        </p>
+</div>
+</div>
+<!-- Кнопки быстрого управления -->
+<div class="flex flex-wrap items-center gap-space-sm z-10 w-full xl:w-auto justify-end">
+<button class="flex-1 xl:flex-none px-space-md h-10 rounded bg-surface-container hover:bg-surface-bright text-on-surface font-label-md text-label-md flex items-center justify-center gap-2 transition-all shadow-sm active:scale-95" id="btn-restore-point" type="button">
+<span class="material-symbols-outlined text-[18px] text-tertiary">history_toggle_off</span>
+<span>Точка восстановления</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-outline font-label-sm text-label-sm ml-1">F8</span>
+</button>
+<button class="flex-1 xl:flex-none px-space-lg h-10 rounded bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-label-md text-label-md font-bold flex items-center justify-center gap-2 transition-all shadow-md active:scale-95" id="btn-run-audit" type="button">
+<span class="material-symbols-outlined text-[18px] fill-current">play_arrow</span>
+<span>Запустить полный аудит в 1 клик</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest/30 text-on-primary-container font-label-sm text-label-sm ml-1">Ctrl+Enter</span>
+</button>
+</div>
+</section>
+<!-- 2. БЛОК БЫСТРЫХ СЧЕТЧИКОВ (4 карточки) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Вредоносное ПО -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between gap-space-sm shadow-sm hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded bg-error-container/40 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[18px]">bug_report</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Угрозы безопасности</span>
+</div>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-error/15 text-error font-mono font-bold">4 ОБЪЕКТА</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-mono text-error">Adware / PUA</div>
+<p class="font-body-sm text-body-sm text-outline truncate mt-0.5">Включая зараженный Task Scheduler</p>
+</div>
+<!-- Сегментный индикатор -->
+<div class="flex items-center gap-1 pt-1">
+<div class="h-1.5 flex-1 rounded-sm bg-error"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-error"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-error"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-error"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-surface-container-highest"></div>
+</div>
+</div>
+<!-- Дисковое пространство и S.M.A.R.T. -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between gap-space-sm shadow-sm hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">storage</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Хранилище: C:</span>
+</div>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-error-container text-error font-mono font-bold animate-pulse">12.4 ГБ FREE</span>
+</div>
+<div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-md text-headline-md font-mono text-on-surface">Мусор: 28.6 ГБ</span>
+<span class="font-label-sm text-label-sm text-tertiary font-mono">SSD 94%</span>
+</div>
+<p class="font-body-sm text-body-sm text-error truncate mt-0.5">Критический порог дефицита памяти!</p>
+</div>
+<!-- Сегментный индикатор -->
+<div class="flex items-center gap-1 pt-1">
+<div class="h-1.5 flex-1 rounded-sm bg-error"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-error"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-error"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-surface-container-highest"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-surface-container-highest"></div>
+</div>
+</div>
+<!-- Драйверы -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between gap-space-sm shadow-sm hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">developer_board</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Стек Драйверов</span>
+</div>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-high text-primary font-mono font-bold">3 УСТАРЕЛО</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-mono text-on-surface">GPU + Realtek</div>
+<p class="font-body-sm text-body-sm text-outline truncate mt-0.5">1 Неизвестный ACPI контроллер</p>
+</div>
+<!-- Сегментный индикатор -->
+<div class="flex items-center gap-1 pt-1">
+<div class="h-1.5 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-surface-container-highest"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-surface-container-highest"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-surface-container-highest"></div>
+</div>
+</div>
+<!-- Фоновые службы и автозагрузка -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between gap-space-sm shadow-sm hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded bg-surface-container-high flex items-center justify-center text-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Автозагрузка</span>
+</div>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-high text-primary-fixed font-mono font-bold">+38 СЕК ЗАДЕРЖКА</span>
+</div>
+<div>
+<div class="font-headline-md text-headline-md font-mono text-on-surface">18 Записей</div>
+<p class="font-body-sm text-body-sm text-outline truncate mt-0.5">Влияние на Boot: Высокое (High)</p>
+</div>
+<!-- Сегментный индикатор -->
+<div class="flex items-center gap-1 pt-1">
+<div class="h-1.5 flex-1 rounded-sm bg-error"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-secondary-container"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-surface-container-highest"></div>
+<div class="h-1.5 flex-1 rounded-sm bg-surface-container-highest"></div>
+</div>
+</div>
+</section>
+<!-- 3. ОСНОВНОЙ ДАШБОРД (2 КОЛОНКИ) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
+<!-- ЛЕВАЯ КОЛОНКА: ИНТЕРАКТИВНЫЙ ЛОГ ТЕЛЕМЕТРИИ (7/12) -->
+<div class="lg:col-span-7 flex flex-col gap-space-md bg-surface-container-low rounded-xl p-space-md shadow-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">terminal</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Текущий поток сканирования ядра</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm text-primary font-mono">SCANNING_IN_PROGRESS</span>
+</div>
+</div>
+<!-- Прогресс-бар сканирования (92%) -->
+<div class="flex flex-col gap-1.5 bg-surface-container-lowest p-space-sm rounded-lg">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">search_check</span>
+            Секторная сигнатурная проверка (Heuristic + Deep Registry)
+          </span>
+<span class="font-mono text-primary font-bold">92%</span>
+</div>
+<!-- 20-сегментный прогресс-бар -->
+<div class="grid grid-cols-20 gap-1 w-full h-2">
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-primary-container rounded-sm"></div>
+<div class="bg-surface-container-highest rounded-sm animate-pulse"></div>
+<div class="bg-surface-container-highest rounded-sm"></div>
+</div>
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm mt-1">
+<div class="truncate max-w-[85%] font-mono">
+<span class="text-on-surface-variant">></span> C:\Users\Client\AppData\Local\Temp\installer_updater.tmp
+          </div>
+<span class="font-mono">4820 files/s</span>
+</div>
+</div>
+<!-- Терминальное окно вывода логов -->
+<div class="bg-surface-container-lowest rounded-lg p-space-sm font-label-sm text-label-sm font-mono flex flex-col gap-1.5 h-72 overflow-y-auto select-text scroll-smooth" id="audit-log-stream">
+<div class="text-outline border-b border-outline-variant/20 pb-1 flex justify-between">
+<span>// REAL-TIME SYSTEM DISPATCH LOG STREAM</span>
+<span>BUFFER: 4096 KB</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="text-outline">[14:32:01]</span>
+<span class="px-1 rounded bg-tertiary-container/30 text-tertiary text-[9px] font-bold">INFO</span>
+<span class="text-on-surface-variant">Инициализация аппаратного интерфейса WMI/ACPI v2.4 завершена успешно.</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="text-outline">[14:32:04]</span>
+<span class="px-1 rounded bg-secondary-container/20 text-secondary text-[9px] font-bold">INFO</span>
+<span class="text-on-surface-variant">Сканирование таблиц разделов GPT: Диск 0 [Kingston NVMe 512GB] — OK.</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="text-outline">[14:32:11]</span>
+<span class="px-1 rounded bg-error-container text-error text-[9px] font-bold">CRIT</span>
+<span class="text-error font-semibold">HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache: Обнаружен Adware.Gen.Trigger.</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="text-outline">[14:32:18]</span>
+<span class="px-1 rounded bg-error/15 text-error text-[9px] font-bold">WARN</span>
+<span class="text-on-surface">Раздел C: свободный объем 12,410 МБ ниже аварийного лимита (15,000 МБ).</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="text-outline">[14:32:25]</span>
+<span class="px-1 rounded bg-secondary-container/20 text-secondary text-[9px] font-bold">INFO</span>
+<span class="text-on-surface-variant">Каталог обновления C:\Windows\SoftwareDistribution\Download содержит 19.4 ГБ старых пакетов.</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="text-outline">[14:32:31]</span>
+<span class="px-1 rounded bg-error/15 text-error text-[9px] font-bold">WARN</span>
+<span class="text-on-surface">Диспетчер устройств: NVIDIA GeForce RTX 3060 Laptop Driver (v472.12 -> v551.86 доступно).</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="text-outline">[14:32:38]</span>
+<span class="px-1 rounded bg-error-container text-error text-[9px] font-bold">CRIT</span>
+<span class="text-error font-semibold">Chrome Extension Host: найдено скрытое перенаправление поиска "search_redirect.js".</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="text-outline">[14:32:44]</span>
+<span class="px-1 rounded bg-tertiary-container/30 text-tertiary text-[9px] font-bold">INFO</span>
+<span class="text-on-surface-variant">Служба оптимизации Superfetch/SysMain переведена в адаптивный режим.</span>
+</div>
+<div class="flex items-start gap-2 animate-pulse">
+<span class="text-outline">[14:32:51]</span>
+<span class="px-1 rounded bg-primary-container text-on-primary-container text-[9px] font-bold">BUSY</span>
+<span class="text-primary font-mono">Проверка подписей сертификатов dll в Temp\installer_updater.tmp...</span>
+</div>
+</div>
+</div>
+<!-- ПРАВАЯ КОЛОНКА: РЕКОМЕНДУЕМЫЕ ДЕЙСТВИЯ ИНЖЕНЕРА (5/12) -->
+<div class="lg:col-span-5 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between px-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">Рекомендуемые действия инженера</span>
+<span class="font-label-sm text-label-sm text-tertiary font-mono">PRIORITY_QUEUE: 3</span>
+</div>
+<!-- Карточка 1: Вирусы и Автозагрузка -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm shadow-sm hover:bg-surface-container transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-error-container/40 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">security_update_warning</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Нейтрализовать вредоносные скрипты</h2>
+<span class="font-label-sm text-label-sm text-error font-mono">Уровень риска: Высокий</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-error-container text-error font-label-sm text-label-sm font-semibold">ACTION_01</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Удалить 4 найденных трояна/AD-модуля и заблокировать неавторизованные расширения в браузерах Edge, Chrome.
+        </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-outline">Безопасный карантин включен</span>
+<button class="action-btn px-space-md h-8 rounded bg-error hover:bg-error-container text-on-error font-label-md text-label-md font-bold flex items-center gap-1.5 transition-colors shadow-sm active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">delete_forever</span>
+<span>Удалить немедленно</span>
+</button>
+</div>
+</div>
+<!-- Карточка 2: Глубокая очистка -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm shadow-sm hover:bg-surface-container transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">cleaning_services</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Глубокая очистка временных файлов</h2>
+<span class="font-label-sm text-label-sm text-primary font-mono">Освободит: 28.6 ГБ</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold">ACTION_02</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Очистка каталога SoftwareDistribution, теневых логов CBS, кэша шейдеров DirectX и системного Temp-буфера.
+        </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-outline">Включая Windows Update Cache</span>
+<button class="action-btn px-space-md h-8 rounded bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-label-md text-label-md font-bold flex items-center gap-1.5 transition-colors shadow-sm active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">mop</span>
+<span>Очистить</span>
+</button>
+</div>
+</div>
+<!-- Карточка 3: Обновление драйверов -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm shadow-sm hover:bg-surface-container transition-all">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">system_update</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Обновить пакет ключевых драйверов</h2>
+<span class="font-label-sm text-label-sm text-secondary font-mono">3 пакета из локального USB-банка</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-secondary font-label-sm text-label-sm font-semibold">ACTION_03</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Nvidia GeForce WHQL 551.86, Realtek HighDef Audio 6.0.96, чипсетный драйвер Intel Dynamic Tuning Technology.
+        </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-sm text-label-sm text-outline">Пакет офлайн-установки готов</span>
+<button class="action-btn px-space-md h-8 rounded bg-surface-container hover:bg-surface-bright text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-colors shadow-sm active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">download_done</span>
+<span>Установить</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. ПАНЕЛЬ АППАРАТНЫХ МЕТРИК СИСТЕМЫ -->
+<section class="bg-surface-container-low rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">memory</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider">Аппаратный паспорт целевого узла (Hardware Environment)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-mono">SMBIOS 3.4 / UEFI x64</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-sm">
+<!-- Процессор -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">developer_board</span>
+</div>
+<div class="min-w-0">
+<div class="font-label-sm text-label-sm text-outline uppercase font-mono">Процессор (CPU)</div>
+<div class="font-headline-sm text-headline-sm text-on-surface truncate">Intel Core i7-11800H</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-mono">8C / 16T @ 2.30 GHz (Max 4.6)</div>
+</div>
+</div>
+<!-- Память -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-secondary flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">memory</span>
+</div>
+<div class="min-w-0">
+<div class="font-label-sm text-label-sm text-outline uppercase font-mono">Оперативная память (RAM)</div>
+<div class="font-headline-sm text-headline-sm text-on-surface truncate">16 GB DDR4 Dual-Channel</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-mono">3200 MT/s (2x 8GB Micron)</div>
+</div>
+</div>
+<!-- Накопитель -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">hard_drive</span>
+</div>
+<div class="min-w-0">
+<div class="font-label-sm text-label-sm text-outline uppercase font-mono">Накопитель (NVMe SSD)</div>
+<div class="font-headline-sm text-headline-sm text-on-surface truncate">Kingston OM8PCP3512F 512GB</div>
+<div class="font-label-sm text-label-sm text-tertiary font-mono">52°C | S.M.A.R.T. Good (94%)</div>
+</div>
+</div>
+<!-- Операционная система -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary-fixed flex-shrink-0">
+<span class="material-symbols-outlined text-[22px]">desktop_windows</span>
+</div>
+<div class="min-w-0">
+<div class="font-label-sm text-label-sm text-outline uppercase font-mono">Окружение ОС</div>
+<div class="font-headline-sm text-headline-sm text-on-surface truncate">Windows 11 Pro 23H2</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant font-mono">Build 22631.3296 | UAC: High</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Интерактивные микро-действия для полевого инженера
+  document.addEventListener('DOMContentLoaded', () => {
+    const auditBtn = document.getElementById('btn-run-audit');
+    const restoreBtn = document.getElementById('btn-restore-point');
+    const logBox = document.getElementById('audit-log-stream');
+    const actionBtns = document.querySelectorAll('.action-btn');
+
+    const appendLog = (type, message, levelClass) => {
+      if (!logBox) return;
+      const now = new Date();
+      const timeStr = `[${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}]`;
+      
+      const row = document.createElement('div');
+      row.className = 'flex items-start gap-2 animate-fadeIn';
+      row.innerHTML = `
+        <span class="text-outline">${timeStr}</span>
+        <span class="px-1 rounded ${levelClass} text-[9px] font-bold">${type}</span>
+        <span class="text-on-surface font-mono">${message}</span>
+      `;
+      logBox.appendChild(row);
+      logBox.scrollTop = logBox.scrollHeight;
+    };
+
+    if (auditBtn) {
+      auditBtn.addEventListener('click', () => {
+        auditBtn.classList.add('opacity-75');
+        appendLog('EXEC', 'Ручной запуск аудита инженером TECH_ADMIN_01...', 'bg-primary-container text-on-primary-container');
+        setTimeout(() => {
+          appendLog('CHECK', 'Сканирование MBR и дескрипторов безопасности завершено: чисто.', 'bg-tertiary-container/30 text-tertiary');
+          auditBtn.classList.remove('opacity-75');
+        }, 800);
+      });
+    }
+
+    if (restoreBtn) {
+      restoreBtn.addEventListener('click', () => {
+        appendLog('SYS', 'Вызов VSS: Создание снимка теневой копии TechPulse_Snapshot_F8...', 'bg-secondary-container/20 text-secondary');
+        setTimeout(() => {
+          appendLog('VSS_OK', 'Точка восстановления успешно зафиксирована в каталоге System Volume Information.', 'bg-tertiary-container/30 text-tertiary');
+        }, 1100);
+      });
+    }
+
+    actionBtns.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const title = e.currentTarget.closest('div.bg-surface-container-low')?.querySelector('h2')?.textContent || 'Действие';
+        appendLog('TASK', `Применено инженером: "${title}" -> Исполнение очереди...`, 'bg-primary-container text-on-primary-container');
+        btn.textContent = 'Выполняется...';
+        btn.disabled = true;
+        setTimeout(() => {
+          btn.textContent = 'Готово';
+          btn.className = 'px-space-md h-8 rounded bg-tertiary-container text-on-tertiary font-label-md text-label-md font-bold flex items-center gap-1.5 shadow-sm';
+        }, 1200);
+      });
+    });
+  });
+</script></main></div><footer class="fixed bottom-0 left-0 right-0 h-7 bg-surface-container-lowest z-50 flex items-center justify-between px-space-md font-label-sm text-label-sm text-on-surface-variant border-t border-outline-variant/20"><div class="flex items-center gap-space-md divide-x divide-outline-variant/30"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-tertiary">thermostat</span><span>CPU Temp: <strong class="text-on-surface font-mono">48°C</strong></span></div><div class="pl-space-md flex items-center gap-1.5"><span>RAM: <strong class="text-on-surface font-mono">6.2/16 GB (38%)</strong></span></div><div class="pl-space-md flex items-center gap-1.5"><span>NVMe: <strong class="text-tertiary font-mono">98% Health</strong></span></div><div class="pl-space-md flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-primary">power</span><span>Battery: <strong class="text-on-surface font-mono">AC Connected</strong></span></div><div class="pl-space-md flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-tertiary">history</span><span>System Restore Point: <strong class="text-tertiary font-mono">OK</strong></span></div></div><div class="flex items-center gap-space-sm font-mono text-outline"><span>BUILD: 24.2.19</span><span>UTF-8</span></div></footer></body></html>

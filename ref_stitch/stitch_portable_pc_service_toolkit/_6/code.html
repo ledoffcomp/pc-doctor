@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary-container":"#3491ff","primary-fixed":"#b6ebff","surface-container":"#1c2026","on-secondary-fixed":"#001b3c","surface-bright":"#353940","surface-container-highest":"#31353c","on-primary":"#003543","on-primary-fixed-variant":"#004e60","surface-container-high":"#262a31","on-tertiary-fixed-variant":"#005236","secondary-fixed":"#d5e3ff","primary-fixed-dim":"#47d6ff","inverse-primary":"#00677f","on-tertiary-fixed":"#002113","error":"#ffb4ab","tertiary-fixed-dim":"#4edea3","error-container":"#93000a","on-background":"#dfe2eb","secondary":"#a8c8ff","surface":"#10141a","surface-variant":"#31353c","surface-container-low":"#181c22","primary":"#a5e7ff","on-secondary-fixed-variant":"#004689","background":"#10141a","tertiary-fixed":"#6ffbbe","on-secondary-container":"#002955","on-error":"#690005","tertiary-container":"#48d99e","tertiary":"#69f6b9","on-tertiary":"#003824","on-primary-fixed":"#001f28","outline":"#859399","surface-dim":"#10141a","on-surface-variant":"#bbc9cf","inverse-on-surface":"#2d3137","on-primary-container":"#00566a","outline-variant":"#3c494e","inverse-surface":"#dfe2eb","on-error-container":"#ffdad6","primary-container":"#00d2ff","on-surface":"#dfe2eb","surface-container-lowest":"#0a0e14","on-secondary":"#003061","surface-tint":"#47d6ff","secondary-fixed-dim":"#a8c8ff","on-tertiary-container":"#005b3d"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"space-xl":"1.5rem",margin:"1rem",gutter:"0.75rem","space-sm":"0.375rem","space-xs":"0.25rem","space-md":"0.75rem","space-lg":"1rem"},fontFamily:{"body-sm":["Inter"],"headline-md":["Inter"],"label-md":["JetBrains Mono"],"body-md":["Inter"],"headline-sm":["Inter"],"label-sm":["JetBrains Mono"],"headline-lg":["Inter"],"body-lg":["Inter"],"label-lg":["JetBrains Mono"]},fontSize:{"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-md":["18px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-md":["11px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"500"}],"body-md":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-sm":["15px",{lineHeight:"20px",fontWeight:"600"}],"label-sm":["10px",{lineHeight:"14px",letterSpacing:"0.05em",fontWeight:"500"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-lg":["14px",{lineHeight:"20px",fontWeight:"400"}],"label-lg":["13px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"500"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md select-none"><header class="fixed top-0 left-0 right-0 h-10 bg-surface-container-lowest z-50 flex items-center justify-between px-space-md"><div class="flex items-center gap-space-md"><img alt="TechPulse Diagnostics Logo" class="h-5 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCKPcPn2nwQL3u5nMQS8DjmRPmyMyqgzc1yFMrLH0pmYN3UuP3fuIUc4HuZ7RGyQoIc3b79A29dwD18pgWr4R2g3Axz7VyiCyTJgXll1QPX3Xx4QBzRHWDYvqK0o1v96IbbfN4cEbE7bTwKbEmTORMSzZEGpYF3gDptbhlAIDaYQvNhP2UpeqtbanGU8dhe-Uhw_bwAE6nmYxbR4jDxuwWrOjUoEZ7oaWYR96YocEP6"/><span class="font-label-md text-label-md text-on-surface tracking-wider font-semibold">TechPulse Field Engineer Pro v2.4 (Portable Edition)</span><span class="px-space-xs py-0.5 rounded bg-surface-container-high text-tertiary font-label-sm text-label-sm border border-outline-variant/30 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>PORTABLE USB RUNNING | ADMIN PRIVILEGES</span></div><div class="flex items-center"><div class="flex items-center gap-space-sm pr-space-md mr-space-md border-r border-outline-variant/30"><div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[14px]">person</span></div><span class="font-label-sm text-label-sm text-on-surface-variant">TECH_ADMIN_01</span></div><div class="flex items-center -mr-space-md"><button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[16px]">minimize</span></button><button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[14px]">crop_square</span></button><button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-error hover:text-on-error transition-colors" type="button"><span class="material-symbols-outlined text-[16px]">close</span></button></div></div></header><aside class="fixed left-0 top-10 bottom-7 w-64 bg-surface-container-lowest z-40 flex flex-col justify-between py-space-sm border-r border-outline-variant/20"><div class="flex flex-col gap-space-xs"><div class="px-space-md py-space-xs flex items-center justify-between"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Инструменты ТО</span><span class="font-label-sm text-label-sm text-tertiary font-mono">SYS:ONLINE</span></div><nav class="flex flex-col gap-0.5 px-space-xs" data-active-classes="bg-surface-container-high text-primary-container font-semibold border-l-2 border-primary-container"><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ekspress-diagnostika" href="#"><span class="font-body-md text-body-md">Экспресс-диагностика</span><span class="font-label-sm text-label-sm text-outline px-1 rounded bg-surface-container">F1</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="virusy-i-bezopasnost" href="#"><span class="font-body-md text-body-md">Вирусы и Безопасность</span><span class="font-label-sm text-label-sm text-outline px-1 rounded bg-surface-container">F2</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="drajvery-i-zhelezo" href="#"><span class="font-body-md text-body-md">Драйверы и Железо</span><span class="font-label-sm text-label-sm text-outline px-1 rounded bg-surface-container">F3</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="optimizaciya-i-chistka" href="#"><span class="font-body-md text-body-md">Оптимизация и Чистка</span><span class="font-label-sm text-label-sm text-outline px-1 rounded bg-surface-container">F4</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="set-i-soedinenie" href="#"><span class="font-body-md text-body-md">Сеть и Соединение</span><span class="font-label-sm text-label-sm text-outline px-1 rounded bg-surface-container">F5</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="otchet-klientu-pdf" href="#"><span class="font-body-md text-body-md">Отчет клиенту (PDF)</span><span class="font-label-sm text-label-sm text-outline px-1 rounded bg-surface-container">F6</span></a></nav></div><div class="px-space-md py-space-sm bg-surface-container-low mx-space-xs rounded flex flex-col gap-space-xs border border-outline-variant/20"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-outline">ТЕХ-СЕССИЯ</span><span class="font-label-sm text-label-sm text-primary">#TP-9082</span></div><div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant"><span>Портативный накопитель</span><span class="text-tertiary font-mono">D: [USB 3.2]</span></div></div></aside><div class="pl-64"><main class="w-full pt-10 pb-7 min-h-screen bg-surface px-space-lg"><div class="flex flex-col w-full">
+<div class="flex flex-col gap-space-md py-space-sm">
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md bg-surface-container-low p-space-md rounded-lg shadow-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="text-tertiary font-label-md text-label-md flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+            SYS_NET_ONLINE
+          </span>
+<span class="text-outline font-label-md text-label-md font-mono">/</span>
+<span class="text-on-surface-variant font-label-md text-label-md font-mono">NET_DISPATCH_v2.4</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm font-mono shadow-sm">
+            INTERFACE: wlan0 (AX201)
+          </span>
+</div>
+<h1 class="text-on-surface font-headline-md text-headline-md tracking-tight flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">settings_ethernet</span>
+          СЕТЕВАЯ ДИАГНОСТИКА И АНАЛИЗАТОР СОЕДИНЕНИЙ
+        </h1>
+<div class="flex items-center gap-space-xs flex-wrap mt-0.5">
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-mono flex items-center gap-1">
+<span class="text-tertiary material-symbols-outlined text-[12px]">router</span>
+            ШЛЮЗ: <strong class="text-on-surface">192.168.1.1 (ONLINE)</strong>
+</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-mono flex items-center gap-1">
+<span class="text-primary material-symbols-outlined text-[12px]">public</span>
+            ВНЕШНИЙ IP: <strong class="text-on-surface">185.120.45.88</strong>
+</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-tertiary font-label-sm text-label-sm font-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">data_check</span>
+            ПОТЕРИ: <strong class="text-tertiary">0.0%</strong>
+</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-mono flex items-center gap-1">
+            MTU: <strong class="text-on-surface font-mono">1500</strong> (TCP_MSS: 1460)
+          </span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-start xl:self-center flex-wrap">
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface transition-all shadow-sm active:scale-95 text-left" id="btn-reset-winsock" type="button">
+<span class="material-symbols-outlined text-[16px] text-error">restart_alt</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold leading-tight">Сброс сетевого стека</span>
+<span class="font-label-sm text-label-sm text-outline">Winsock &amp; TCP/IP [F9]</span>
+</div>
+</button>
+<button class="flex items-center gap-space-sm px-space-md py-2 rounded bg-primary-container hover:bg-primary-fixed-dim text-on-primary-fixed font-semibold transition-all shadow-md active:scale-95" id="btn-comprehensive-test" type="button">
+<span class="material-symbols-outlined text-[18px]">speed</span>
+<span class="font-body-md text-body-md">Комплексный сетевой тест</span>
+<span class="px-1.5 py-0.5 rounded bg-on-primary font-label-sm text-label-sm text-primary-fixed">Ctrl+Enter</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<div class="lg:col-span-6 flex flex-col gap-space-md">
+<div class="bg-surface-container-low p-space-md rounded-lg shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">wifi</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Текущий адаптер &amp; Wi-Fi Анализатор</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-tertiary font-label-sm text-label-sm font-mono">802.11ax / Wi-Fi 6</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-mono">DEVICE #0</span>
+</div>
+<div class="bg-surface-container p-space-sm rounded flex flex-col gap-space-xs">
+<div class="flex items-center justify-between flex-wrap gap-1">
+<span class="font-body-md text-body-md font-medium text-on-surface">Intel Wi-Fi 6 AX201 160MHz</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-tertiary font-label-sm text-label-sm font-mono flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> LINKED (1.2 Gbps)
+              </span>
+</div>
+<div class="grid grid-cols-3 gap-space-xs pt-1 text-on-surface-variant font-label-sm text-label-sm font-mono">
+<div>MAC: <strong class="text-on-surface">48:E7:DA:91:3C:22</strong></div>
+<div>IP: <strong class="text-on-surface">192.168.1.142/24</strong></div>
+<div>DHCP LEASE: <strong class="text-tertiary">23ч 44м</strong></div>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs pt-space-xs">
+<div class="p-space-xs rounded bg-surface-container flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">SSID СЕТИ</span>
+<span class="text-on-surface font-label-md text-label-md font-mono font-semibold truncate">Keenetic-Office-5G</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">КАНАЛ &amp; ЧАСТОТА</span>
+<span class="text-primary font-label-md text-label-md font-mono font-semibold">36 (5180 МГц)</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">УРОВЕНЬ СИГНАЛА</span>
+<span class="text-tertiary font-label-md text-label-md font-mono font-semibold">-58 dBm (92%)</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">ШИФРОВАНИЕ</span>
+<span class="text-on-surface font-label-md text-label-md font-mono font-semibold">WPA3-Personal</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 pt-space-xs">
+<div class="flex justify-between items-center text-outline font-label-sm text-label-sm font-mono">
+<span>СПЕКТР КАНАЛОВ 5 ГГц (ЗАГРУЖЕННОСТЬ BSSID)</span>
+<span class="text-tertiary">Ширина полосы: 80 МГц</span>
+</div>
+<div class="h-10 bg-surface-container-lowest rounded p-1 flex items-end gap-1">
+<div class="flex-1 h-3/4 bg-primary rounded-t flex flex-col items-center justify-center relative group">
+<span class="font-label-sm text-[9px] text-on-primary font-mono font-bold leading-none">Ch 36</span>
+<div class="absolute -top-6 bg-surface-container-highest text-on-surface font-label-sm text-label-sm px-1 py-0.5 rounded shadow pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">
+                  Keenetic (Текущая, -58dBm)
+                </div>
+</div>
+<div class="flex-1 h-1/4 bg-surface-container-highest rounded-t"></div>
+<div class="flex-1 h-1/6 bg-surface-container-highest rounded-t"></div>
+<div class="flex-1 h-1/3 bg-surface-container-highest rounded-t"></div>
+<div class="flex-1 h-2/5 bg-surface-container-high rounded-t flex flex-col items-center justify-center">
+<span class="font-label-sm text-[9px] text-outline font-mono leading-none">Ch 48</span>
+</div>
+<div class="flex-1 h-1/6 bg-surface-container-highest rounded-t"></div>
+<div class="flex-1 h-1/5 bg-surface-container-highest rounded-t"></div>
+<div class="flex-1 h-1/2 bg-surface-container-high rounded-t flex flex-col items-center justify-center">
+<span class="font-label-sm text-[9px] text-outline font-mono leading-none">Ch 149</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mt-1">
+<span class="text-tertiary flex items-center gap-1 font-mono">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                Канал 36 чистый, помех от соседних точек (BSSID) нет
+              </span>
+<span class="text-outline font-mono">RSSI STABILITY: 99.4%</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">dns</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">DNS &amp; Интернет-шлюзы</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-mono">DNS Benchmark</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-mono flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> DNSSEC VALID
+            </span>
+</div>
+<div class="flex items-center justify-between bg-surface-container p-space-sm rounded">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline">ТЕКУЩИЙ DNS КЛИЕНТА (ОТ DHCP РОУТЕРА)</span>
+<span class="font-label-lg text-label-lg font-mono text-on-surface font-semibold">192.168.1.1 (шлюз / relay)</span>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-outline">ВРЕМЯ ОТКЛИКА</span>
+<div class="font-label-md text-label-md font-mono text-error font-bold">42 ms (медленный)</div>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-outline">СРАВНИТЕЛЬНЫЙ ТЕСТ ПУБЛИЧНЫХ DNS-СЕРВЕРОВ</span>
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary text-[16px]">bolt</span>
+<div>
+<div class="font-label-md text-label-md font-mono text-on-surface font-medium">Cloudflare (1.1.1.1 / 1.0.0.1)</div>
+<div class="font-label-sm text-label-sm text-outline">DoH / DNS over TLS Enabled</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high font-label-md text-label-md font-mono text-tertiary font-bold">9 ms</span>
+<span class="px-space-xs py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm font-mono">РЕКОМЕНДОВАНО</span>
+<button class="px-space-xs py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold hover:bg-primary-fixed transition-colors active:scale-95" type="button">
+                  Применить
+                </button>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[16px]">search</span>
+<div>
+<div class="font-label-md text-label-md font-mono text-on-surface font-medium">Google DNS (8.8.8.8 / 8.8.4.4)</div>
+<div class="font-label-sm text-label-sm text-outline">Global Anycast</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high font-label-md text-label-md font-mono text-primary font-bold">14 ms</span>
+<button class="px-space-xs py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm font-mono transition-colors" type="button">
+                  Задать
+                </button>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">shield</span>
+<div>
+<div class="font-label-md text-label-md font-mono text-on-surface font-medium">Quad9 (9.9.9.9)</div>
+<div class="font-label-sm text-label-sm text-outline">Malware &amp; Phishing Blocking</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high font-label-md text-label-md font-mono text-on-surface font-bold">18 ms</span>
+<button class="px-space-xs py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm font-mono transition-colors" type="button">
+                  Задать
+                </button>
+</div>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1 font-mono text-tertiary">
+<span class="material-symbols-outlined text-[14px]">security</span>
+              DNS Hijack Guard: Подмена DNS не обнаружена (Clean, DNSSEC Validated)
+            </span>
+<span class="font-mono text-outline">TTL: 300s</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6 flex flex-col gap-space-md">
+<div class="bg-surface-container-low p-space-md rounded-lg shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">network_check</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Мониторинг качества канала (Telemetry)</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-mono">100/100 ПАКЕТОВ (0% LOSS)</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs">
+<div class="p-space-xs rounded bg-surface-container flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">ШЛЮЗ (ROUTER)</span>
+<span class="text-tertiary font-headline-sm text-headline-sm font-mono">1.2 ms</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">CLOUDFLARE</span>
+<span class="text-primary font-headline-sm text-headline-sm font-mono">9.1 ms</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">YANDEX DNS</span>
+<span class="text-on-surface font-headline-sm text-headline-sm font-mono">11.4 ms</span>
+</div>
+<div class="p-space-xs rounded bg-surface-container flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">VPN / КОРП СЕРВЕР</span>
+<span class="text-on-surface font-headline-sm text-headline-sm font-mono">28.0 ms</span>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container rounded flex flex-col gap-space-xs">
+<div class="flex justify-between items-center text-outline font-label-sm text-label-sm font-mono">
+<span>РЕАЛЬНОЕ ВРЕМЯ ЗАДЕРЖКИ (ПОСЛЕДНИЕ 20 ЗАПРОСОВ ICMP)</span>
+<span class="text-tertiary">JITTER: 0.8 ms (ИДЕАЛЬНО)</span>
+</div>
+<div class="h-14 flex items-end gap-1 bg-surface-container-lowest p-1 rounded">
+<div class="flex-1 bg-tertiary h-[30%] rounded-t" title="9ms"></div>
+<div class="flex-1 bg-tertiary h-[35%] rounded-t" title="10ms"></div>
+<div class="flex-1 bg-tertiary h-[28%] rounded-t" title="8ms"></div>
+<div class="flex-1 bg-tertiary h-[32%] rounded-t" title="9ms"></div>
+<div class="flex-1 bg-tertiary h-[31%] rounded-t" title="9ms"></div>
+<div class="flex-1 bg-tertiary h-[40%] rounded-t" title="12ms"></div>
+<div class="flex-1 bg-tertiary h-[30%] rounded-t" title="9ms"></div>
+<div class="flex-1 bg-tertiary h-[29%] rounded-t" title="8.5ms"></div>
+<div class="flex-1 bg-tertiary h-[35%] rounded-t" title="10ms"></div>
+<div class="flex-1 bg-tertiary h-[32%] rounded-t" title="9ms"></div>
+<div class="flex-1 bg-primary h-[50%] rounded-t" title="14ms"></div>
+<div class="flex-1 bg-tertiary h-[30%] rounded-t" title="9ms"></div>
+<div class="flex-1 bg-tertiary h-[28%] rounded-t" title="8ms"></div>
+<div class="flex-1 bg-tertiary h-[31%] rounded-t" title="9ms"></div>
+<div class="flex-1 bg-tertiary h-[29%] rounded-t" title="8.6ms"></div>
+<div class="flex-1 bg-tertiary h-[32%] rounded-t" title="9ms"></div>
+<div class="flex-1 bg-tertiary h-[33%] rounded-t" title="9.2ms"></div>
+<div class="flex-1 bg-tertiary h-[30%] rounded-t" title="9ms"></div>
+<div class="flex-1 bg-tertiary h-[28%] rounded-t" title="8ms"></div>
+<div class="flex-1 bg-tertiary h-[30%] rounded-t" title="9ms"></div>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm font-mono">
+<span>MIN: 8.0 ms</span>
+<span>AVG: 9.3 ms</span>
+<span>MAX: 14.1 ms</span>
+<span class="text-tertiary">STABILITY SCORE: 99.8/100</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="p-space-sm rounded bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">download</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline font-mono">DOWNLOAD SPEED</span>
+<span class="font-headline-sm text-headline-sm font-mono text-on-surface font-bold">284 <span class="font-body-sm text-body-sm font-normal text-outline">Мбит/с</span></span>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-container text-[20px]">upload</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline font-mono">UPLOAD SPEED</span>
+<span class="font-headline-sm text-headline-sm font-mono text-on-surface font-bold">98 <span class="font-body-sm text-body-sm font-normal text-outline">Мбит/с</span></span>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">hub</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Сканер LAN и Аудит Портов</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-tertiary font-label-sm text-label-sm font-mono">192.168.1.0/24</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline font-mono">7 УЗЛОВ НАЙДЕНО</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline">ЛОКАЛЬНЫЙ АУДИТ ПОРТОВ (127.0.0.1 / ЭТОТ ПК)</span>
+<div class="grid grid-cols-5 gap-1 font-label-sm text-label-sm font-mono text-center">
+<div class="p-1 rounded bg-surface-container flex flex-col">
+<span class="text-outline">80 HTTP</span>
+<span class="text-on-surface-variant font-bold">ЗАКРЫТ</span>
+</div>
+<div class="p-1 rounded bg-surface-container flex flex-col">
+<span class="text-outline">443 HTTPS</span>
+<span class="text-on-surface-variant font-bold">ЗАКРЫТ</span>
+</div>
+<div class="p-1 rounded bg-error-container/30 border-0 flex flex-col">
+<span class="text-error font-bold">445 SMB</span>
+<span class="text-error font-bold">ОТКРЫТ (!)</span>
+</div>
+<div class="p-1 rounded bg-surface-container flex flex-col">
+<span class="text-outline">3389 RDP</span>
+<span class="text-tertiary font-bold">ЗАКРЫТ</span>
+</div>
+<div class="p-1 rounded bg-surface-container flex flex-col">
+<span class="text-outline">8080 PROXY</span>
+<span class="text-on-surface-variant font-bold">ЗАКРЫТ</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1 pt-1">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-outline">УЗЛЫ В ПОДСЕТИ (ARP SCAN TABLE)</span>
+<button class="font-label-sm text-label-sm text-primary hover:underline font-mono" type="button">Обновить ARP [F5]</button>
+</div>
+<div class="flex flex-col gap-1 font-mono text-label-sm text-label-sm">
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-on-surface font-semibold">192.168.1.1</span>
+<span class="text-outline">Keenetic Titan (Роутер / DNS Relay)</span>
+</div>
+<span class="text-tertiary">GW ACTIVE</span>
+</div>
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-on-surface font-semibold">192.168.1.10</span>
+<span class="text-outline">HP LaserJet Pro M404 (Сетевой принтер)</span>
+</div>
+<span class="text-on-surface-variant">PORT 9100</span>
+</div>
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container-high hover:bg-surface-bright transition-colors">
+<div class="flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="text-primary font-bold">192.168.1.142</span>
+<span class="text-on-surface">DESKTOP-WIN11-PRO (Этот компьютер)</span>
+</div>
+<span class="text-primary font-bold">LOCAL HOST</span>
+</div>
+<div class="flex items-center justify-between p-space-xs rounded bg-surface-container hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-on-surface font-semibold">192.168.1.189</span>
+<span class="text-outline">Synology NAS DS220+ (Хранилище)</span>
+</div>
+<span class="text-on-surface-variant">PORT 5000</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">build</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Быстрые сетевые команды инженера</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            Сетевой стек стабилен. Рекомендовано переключить DNS на 1.1.1.1 (экономия ~33 мс отклика)
+          </span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs flex-wrap self-stretch md:self-auto justify-end">
+<button class="px-space-md py-2 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-mono transition-all active:scale-95 shadow-sm" id="btn-flush-dns" type="button">
+          ipconfig /flushdns
+        </button>
+<button class="px-space-md py-2 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-mono transition-all active:scale-95 shadow-sm" id="btn-reset-adapters" type="button">
+          Сброс адаптеров
+        </button>
+<button class="px-space-md py-2 rounded bg-primary-container hover:bg-primary-fixed-dim text-on-primary-fixed font-label-md text-label-md font-mono font-bold transition-all active:scale-95 shadow-sm" id="btn-traceroute" type="button">
+          traceroute 8.8.8.8
+        </button>
+</div>
+</div>
+<div class="hidden p-space-sm bg-surface-container-lowest rounded-lg font-mono text-label-sm text-label-sm text-tertiary flex-col gap-1 shadow-inner" id="cmd-output-drawer">
+<div class="flex items-center justify-between text-outline">
+<span>&gt;_ ТЕРМИНАЛ ИСПОЛНЕНИЯ ДИАГНОСТИКИ (LOG STREAM)</span>
+<button class="text-on-surface-variant hover:text-on-surface" id="btn-close-log" type="button">Закрыть [Esc]</button>
+</div>
+<div class="text-on-surface-variant" id="cmd-log-content">
+        [SYS] Ожидание команды инженера...
+      </div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const btnFlush = document.getElementById('btn-flush-dns');
+    const btnResetWinsock = document.getElementById('btn-reset-winsock');
+    const btnResetAdapters = document.getElementById('btn-reset-adapters');
+    const btnTraceroute = document.getElementById('btn-traceroute');
+    const btnCompTest = document.getElementById('btn-comprehensive-test');
+    const drawer = document.getElementById('cmd-output-drawer');
+    const logContent = document.getElementById('cmd-log-content');
+    const btnCloseLog = document.getElementById('btn-close-log');
+
+    function showLog(lines) {
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+      logContent.innerHTML = lines.map(l => `<div class="py-0.5">${l}</div>`).join('');
+    }
+
+    if (btnCloseLog) {
+      btnCloseLog.addEventListener('click', () => {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      });
+    }
+
+    if (btnFlush) {
+      btnFlush.addEventListener('click', () => {
+        showLog([
+          '<span class="text-primary">> ipconfig /flushdns</span>',
+          'Windows IP Configuration',
+          '<span class="text-tertiary">Успешно очищен кэш сопоставителя DNS (DNS Resolver Cache flushed).</span>',
+          'Обновлено записей: 142. Время выполнения: 12ms.'
+        ]);
+      });
+    }
+
+    if (btnResetWinsock) {
+      btnResetWinsock.addEventListener('click', () => {
+        showLog([
+          '<span class="text-error">> netsh winsock reset & netsh int ip reset</span>',
+          'Каталог Winsock успешно сброшен.',
+          'Интерфейс IPv4: сброс параметров завершен (Reset OK).',
+          'Интерфейс IPv6: сброс параметров завершен (Reset OK).',
+          '<span class="text-tertiary">Сетевой стек переинициализирован без перезагрузки ОС.</span>'
+        ]);
+      });
+    }
+
+    if (btnResetAdapters) {
+      btnResetAdapters.addEventListener('click', () => {
+        showLog([
+          '<span class="text-primary">> Restart-NetAdapter -Name "Intel Wi-Fi 6 AX201"</span>',
+          'Отключение интерфейса wlan0... [OK]',
+          'Сброс очереди пакетов NDIS... [OK]',
+          'Включение интерфейса wlan0... [OK]',
+          'Получение адреса по DHCP... [192.168.1.142 назначено]',
+          '<span class="text-tertiary">Адаптер перезапущен за 820 мс.</span>'
+        ]);
+      });
+    }
+
+    if (btnTraceroute) {
+      btnTraceroute.addEventListener('click', () => {
+        showLog([
+          '<span class="text-primary">> tracert -d -w 500 8.8.8.8</span>',
+          'Трассировка маршрута к 8.8.8.8 с максимальным числом прыжков 30:',
+          '  1    1 ms    1 ms    1 ms  192.168.1.1 (Keenetic Titan)',
+          '  2    3 ms    3 ms    3 ms  10.220.0.1 (ISP Gateway BBRAS)',
+          '  3    6 ms    5 ms    6 ms  185.120.44.1 (Regional Core Router)',
+          '  4    8 ms    9 ms    8 ms  108.170.248.65 (Google Edge)',
+          '  5    9 ms    9 ms    9 ms  8.8.8.8 (dns.google)',
+          '<span class="text-tertiary">Трассировка успешно завершена. Маршрут оптимален (5 хопов).</span>'
+        ]);
+      });
+    }
+
+    if (btnCompTest) {
+      btnCompTest.addEventListener('click', () => {
+        showLog([
+          '<span class="text-primary">> RUNNING TECHPULSE COMPREHENSIVE NETWORK SUITE v2.4</span>',
+          '[*] Тестирование MTU / MSS Blackhole... MTU=1500 (Clean)',
+          '[*] Анализ ARP-спуфинга / Poisoning... Угроз не обнаружено.',
+          '[*] Проверка портов фильтрации провайдера: 25(SMTP)=BLOCKED, 80=OK, 443=OK, 53=OK',
+          '[*] Оценка буферблоата (Bufferbloat): Grade A+ (0ms latency under load)',
+          '<span class="text-tertiary">Итог: Соединение высокостабильное, пригодно для mission-critical задач.</span>'
+        ]);
+      });
+    }
+  })();
+</script></main></div><footer class="fixed bottom-0 left-0 right-0 h-7 bg-surface-container-lowest z-50 flex items-center justify-between px-space-md font-label-sm text-label-sm text-on-surface-variant border-t border-outline-variant/20"><div class="flex items-center gap-space-md divide-x divide-outline-variant/30"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-tertiary">thermostat</span><span>CPU Temp: <strong class="text-on-surface font-mono">48°C</strong></span></div><div class="pl-space-md flex items-center gap-1.5"><span>RAM: <strong class="text-on-surface font-mono">6.2/16 GB (38%)</strong></span></div><div class="pl-space-md flex items-center gap-1.5"><span>NVMe: <strong class="text-tertiary font-mono">98% Health</strong></span></div><div class="pl-space-md flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-primary">power</span><span>Battery: <strong class="text-on-surface font-mono">AC Connected</strong></span></div><div class="pl-space-md flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-tertiary">history</span><span>System Restore Point: <strong class="text-tertiary font-mono">OK</strong></span></div></div><div class="flex items-center gap-space-sm font-mono text-outline"><span>BUILD: 24.2.19</span><span>UTF-8</span></div></footer></body></html>
