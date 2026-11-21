@@ -11,6 +11,11 @@ namespace LedovCompDoctor.App.Services
 {
     public class PromptBuilder
     {
+        public static string BuildSystemPrompt(SystemSnapshot snapshot, PromptProfile profile = PromptProfile.General)
+        {
+            return BuildPrompt(snapshot);
+        }
+
         public static string BuildPrompt(SystemSnapshot snapshot)
         {
             var compactSnapshot = CreateCompactData(snapshot);

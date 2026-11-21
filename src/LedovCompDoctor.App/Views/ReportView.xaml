@@ -1,0 +1,124 @@
+<UserControl x:Class="LedovCompDoctor.App.Views.ReportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:themes="clr-namespace:LedovCompDoctor.App.Themes">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Top Strip -->
+            <RowDefinition Height="*"/>    <!-- Split: Parameters vs Live Preview -->
+        </Grid.RowDefinitions>
+
+        <!-- Top Header Strip -->
+        <Border Grid.Row="0" Style="{StaticResource TelemetryCardStyle}" Padding="12" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="ГЕНЕРАТОР КЛИЕНТСКИХ ОТЧЕТОВ И АКТОВ ТО" FontFamily="{StaticResource JetBrainsMonoFont}"
+                                   FontSize="11" Foreground="{StaticResource PrimaryAccentBrush}"/>
+                        <TextBlock Text=" | Автономный HTML / Печать" FontFamily="{StaticResource JetBrainsMonoFont}"
+                                   FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="6,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Text="Акт выполненных работ и аудита ПК" Style="{StaticResource HeadlineMediumStyle}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Style="{StaticResource SecondaryActionButtonStyle}" Margin="0,0,8,0" Click="BtnPrint_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Печать на принтере" Margin="0,0,6,0"/>
+                            <Border Style="{StaticResource HotkeyBadgeStyle}">
+                                <TextBlock Text="Ctrl+P" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="10" Foreground="{StaticResource TextMutedBrush}"/>
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource PrimaryActionButtonStyle}" Click="BtnExportHtml_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Сформировать HTML-отчет" Margin="0,0,6,0"/>
+                            <Border Background="{StaticResource InsetWellDeepBrush}" CornerRadius="2" Padding="4,1">
+                                <TextBlock Text="F6" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="10" Foreground="{StaticResource PrimaryAccentBrush}"/>
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Body: Two Columns -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="4*"/>
+                <ColumnDefinition Width="6*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Options & Invoice -->
+            <Border Grid.Column="0" Style="{StaticResource TelemetryCardStyle}" Padding="12" Margin="0,0,6,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="ПАРАМЕТРЫ ЗАКАЗ-НАРЯДА" FontFamily="{StaticResource JetBrainsMonoFont}"
+                                   FontSize="11" FontWeight="Bold" Foreground="{StaticResource PrimaryAccentBrush}" Margin="0,0,0,8"/>
+
+                        <TextBlock Text="ФИО Клиента / Организация:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBox x:Name="TxtClientName" Text="Частное лицо" Style="{StaticResource TelemetryTextBoxStyle}" Margin="0,2,0,8"/>
+
+                        <TextBlock Text="Сервисный инженер:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBox x:Name="TxtEngineerName" Text="Инженер LEDOVCOMP" Style="{StaticResource TelemetryTextBoxStyle}" Margin="0,2,0,8"/>
+
+                        <TextBlock Text="Номер заказ-наряда:" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBox x:Name="TxtOrderNumber" Text="LC-2026-001" Style="{StaticResource TelemetryTextBoxStyle}" Margin="0,2,0,8"/>
+
+                        <TextBlock Text="Стоимость услуг (руб):" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                        <TextBox x:Name="TxtTotalPrice" Text="3500" Style="{StaticResource TelemetryTextBoxStyle}" Margin="0,2,0,12"/>
+
+                        <TextBlock Text="ВКЛЮЧЕНИЕ СЕКЦИЙ В БЛАНК" FontFamily="{StaticResource JetBrainsMonoFont}"
+                                   FontSize="11" FontWeight="Bold" Foreground="{StaticResource PrimaryAccentBrush}" Margin="0,8,0,6"/>
+
+                        <CheckBox x:Name="ChkBeforeAfter" Content="Состояние До и После (Метрики)" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2"/>
+                        <CheckBox x:Name="ChkThreats" Content="Список нейтрализованных угроз" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2"/>
+                        <CheckBox x:Name="ChkSmart" Content="Телеметрия дисков (S.M.A.R.T.)" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2"/>
+                        <CheckBox x:Name="ChkCleaned" Content="Очищенный объем кэша и мусора" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2"/>
+                        <CheckBox x:Name="ChkInvoice" Content="Смета работ и поля подписей" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2"/>
+
+                        <Button Content="Открыть сформированный файл в браузере" Style="{StaticResource SecondaryActionButtonStyle}" Margin="0,16,0,0" Click="BtnOpenInBrowser_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Right: Live Preview Box -->
+            <Border Grid.Column="1" Style="{StaticResource TelemetryCardStyle}" Padding="12" Margin="6,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="ПРЕДПРОСМОТР КЛИЕНТСКОГО АКТА" FontFamily="{StaticResource JetBrainsMonoFont}"
+                               FontSize="11" FontWeight="Bold" Foreground="{StaticResource PrimaryAccentBrush}" Margin="0,0,0,8"/>
+                    <Border Grid.Row="1" Style="{StaticResource InsetWellStyle}" Padding="12">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="LEDOVCOMP — АКТ ТЕХОБСЛУЖИВАНИЯ" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryAccentBrush}"/>
+                                <TextBlock x:Name="TxtPreviewSubtitle" Text="Дата: 21.11.2026 | Заказ: LC-2026-001" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,12"/>
+
+                                <Border Background="{StaticResource InsetWellDeepBrush}" Padding="8" CornerRadius="4" Margin="0,0,0,10">
+                                    <StackPanel>
+                                        <TextBlock Text="ИТОГОВЫЙ ИНДЕКС ЗДОРОВЬЯ ПК: 100/100" FontWeight="SemiBold" Foreground="{StaticResource StatusHealthyBrush}"/>
+                                        <TextBlock Text="Оборудование протестировано, угрозы устранены, автозапуск оптимизирован." FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Text="Спецификация ПК:" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="TxtPreviewSpecs" Text="CPU / RAM / OS" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12"/>
+
+                                <TextBlock Text="Смета выполненных услуг:" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                                <TextBlock Text="• Комплексная диагностика оборудования: 1 200 ₽&#x0a;• Антивирусная зачистка и дезинфекция: 1 500 ₽&#x0a;• Оптимизация системы и кэша: 800 ₽" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,12"/>
+
+                                <TextBlock x:Name="TxtPreviewTotal" Text="ИТОГО К ОПЛАТЕ: 3 500 ₽" FontSize="14" FontWeight="Bold" Foreground="{StaticResource PrimaryAccentBrush}"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,155 @@
+<UserControl x:Class="LedovCompDoctor.App.Views.HardwareDriversView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:themes="clr-namespace:LedovCompDoctor.App.Themes">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Top Action Strip -->
+            <RowDefinition Height="Auto"/> <!-- 4 Hardware Telemetry Cards -->
+            <RowDefinition Height="Auto"/> <!-- Disks & SMART -->
+            <RowDefinition Height="*"/>    <!-- Drivers Manager Table -->
+        </Grid.RowDefinitions>
+
+        <!-- Top Header Strip -->
+        <Border Grid.Row="0" Style="{StaticResource TelemetryCardStyle}" Padding="12" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="ИНСПЕКЦИЯ ОБОРУДОВАНИЯ И СТЕКА PNP" FontFamily="{StaticResource JetBrainsMonoFont}"
+                                   FontSize="11" Foreground="{StaticResource PrimaryAccentBrush}"/>
+                        <TextBlock Text=" | WMI + SMART + ACPI + pnputil" FontFamily="{StaticResource JetBrainsMonoFont}"
+                                   FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="6,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Text="Драйверы и аппаратная платформа" Style="{StaticResource HeadlineMediumStyle}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Style="{StaticResource SecondaryActionButtonStyle}" Margin="0,0,8,0" Click="BtnBackupDrivers_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Бэкап драйверов (pnputil)" Margin="0,0,6,0"/>
+                            <Border Style="{StaticResource HotkeyBadgeStyle}">
+                                <TextBlock Text="Ctrl+B" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="10" Foreground="{StaticResource TextMutedBrush}"/>
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource PrimaryActionButtonStyle}" Click="BtnUpdateAllDrivers_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Обновить всё (Windows Update)" Margin="0,0,6,0"/>
+                            <Border Background="{StaticResource InsetWellDeepBrush}" CornerRadius="2" Padding="4,1">
+                                <TextBlock Text="F8" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="10" Foreground="{StaticResource PrimaryAccentBrush}"/>
+                            </Border>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 4 Hardware Telemetry Cards -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Card 1: CPU -->
+            <Border Grid.Column="0" Style="{StaticResource TelemetryCardStyle}" Padding="10" Margin="0,0,4,0">
+                <StackPanel>
+                    <TextBlock Text="CPU TELEMETRY" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="10" Foreground="{StaticResource TextMutedBrush}"/>
+                    <TextBlock x:Name="TxtCpuModel" Text="CPU" FontWeight="SemiBold" FontSize="12" Margin="0,2" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="TxtCpuTemp" Text="-- °C" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryAccentBrush}"/>
+                    <Button Content="Стресс-тест CPU (10 сек)" Style="{StaticResource SecondaryActionButtonStyle}" Height="24" Padding="4,0" Margin="0,4,0,0" Click="BtnCpuStress_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Card 2: Memory -->
+            <Border Grid.Column="1" Style="{StaticResource TelemetryCardStyle}" Padding="10" Margin="4,0,4,0">
+                <StackPanel>
+                    <TextBlock Text="ОЗУ (MEMORY)" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="10" Foreground="{StaticResource TextMutedBrush}"/>
+                    <TextBlock x:Name="TxtRamTotal" Text="-- GB Всего" FontWeight="SemiBold" FontSize="12" Margin="0,2"/>
+                    <TextBlock x:Name="TxtRamFree" Text="Свободно: -- GB" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="14" Foreground="{StaticResource StatusHealthyBrush}"/>
+                    <themes:SegmentedProgressBar x:Name="BarRamUsage" Value="50" TotalSegments="10" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Card 3: Battery / AC -->
+            <Border Grid.Column="2" Style="{StaticResource TelemetryCardStyle}" Padding="10" Margin="4,0,4,0">
+                <StackPanel>
+                    <TextBlock Text="ПИТАНИЕ (ACPI / БАТАРЕЯ)" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="10" Foreground="{StaticResource TextMutedBrush}"/>
+                    <TextBlock x:Name="TxtBatteryStatus" Text="Сеть 220V / Стационарный" FontWeight="SemiBold" FontSize="12" Margin="0,2"/>
+                    <TextBlock x:Name="TxtBatteryWear" Text="Износ: 0%" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <themes:SegmentedProgressBar x:Name="BarBattery" Value="100" TotalSegments="10" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Card 4: Motherboard -->
+            <Border Grid.Column="3" Style="{StaticResource TelemetryCardStyle}" Padding="10" Margin="4,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="ИНСПЕКЦИЯ ПЛАТФОРМЫ" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="10" Foreground="{StaticResource TextMutedBrush}"/>
+                    <TextBlock x:Name="TxtMotherboard" Text="Материнская плата" FontWeight="SemiBold" FontSize="12" Margin="0,2" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="TxtBiosVersion" Text="BIOS: --" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
+                    <TextBlock Text="ШИНА: PCIe 4.0 / DMI 3.0" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="10" Foreground="{StaticResource TextMutedBrush}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Disks & SMART -->
+        <Border Grid.Row="2" Style="{StaticResource TelemetryCardStyle}" Padding="10" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="НАКОПИТЕЛИ И S.M.A.R.T. ТЕЛЕМЕТРИЯ (MSFT_PhysicalDisk / WMI)" FontFamily="{StaticResource JetBrainsMonoFont}"
+                           FontSize="11" FontWeight="Bold" Foreground="{StaticResource PrimaryAccentBrush}" Margin="0,0,0,6"/>
+                <DataGrid x:Name="GridSmart" AutoGenerateColumns="False" CanUserAddRows="False" Height="100"
+                          Background="{StaticResource InsetWellDeepBrush}" BorderBrush="{StaticResource BorderInsetBrush}"
+                          RowBackground="{StaticResource InsetWellDeepBrush}" AlternatingRowBackground="{StaticResource SurfaceCardBrush}"
+                          Foreground="{StaticResource TextPrimaryBrush}" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{StaticResource BorderInsetBrush}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Модель накопителя" Binding="{Binding DiskModel}" Width="*"/>
+                        <DataGridTextColumn Header="Интерфейс" Binding="{Binding BusType}" Width="90"/>
+                        <DataGridTextColumn Header="Здоровье" Binding="{Binding HealthPercentage, StringFormat={}{0}%}" Width="80"/>
+                        <DataGridTextColumn Header="Температура" Binding="{Binding TemperatureC, StringFormat={}{0} °C}" Width="95"/>
+                        <DataGridTextColumn Header="Переназначенные (05)" Binding="{Binding ReallocatedSectors}" Width="135"/>
+                        <DataGridTextColumn Header="Нестабильные (C5)" Binding="{Binding PendingSectors}" Width="125"/>
+                        <DataGridTextColumn Header="Статус" Binding="{Binding OverallStatus}" Width="90"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </Border>
+
+        <!-- Driver Manager Table -->
+        <Border Grid.Row="3" Style="{StaticResource TelemetryCardStyle}" Padding="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="ТАБЛИЦА ДРАЙВЕРОВ СИСТЕМЫ (Plug and Play)" FontFamily="{StaticResource JetBrainsMonoFont}"
+                               FontSize="11" FontWeight="Bold" Foreground="{StaticResource PrimaryAccentBrush}"/>
+                    <TextBox Grid.Column="1" x:Name="TxtDriverFilter" Width="200" Style="{StaticResource TelemetryTextBoxStyle}"
+                             ToolTip="Фильтр по имени устройства или вендору" TextChanged="TxtDriverFilter_TextChanged"/>
+                </Grid>
+
+                <DataGrid Grid.Row="1" x:Name="GridDrivers" AutoGenerateColumns="False" CanUserAddRows="False"
+                          Background="{StaticResource InsetWellDeepBrush}" BorderBrush="{StaticResource BorderInsetBrush}"
+                          RowBackground="{StaticResource InsetWellDeepBrush}" AlternatingRowBackground="{StaticResource SurfaceCardBrush}"
+                          Foreground="{StaticResource TextPrimaryBrush}" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{StaticResource BorderInsetBrush}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="150"/>
+                        <DataGridTextColumn Header="Устройство" Binding="{Binding DeviceName}" Width="*"/>
+                        <DataGridTextColumn Header="Производитель" Binding="{Binding Manufacturer}" Width="140"/>
+                        <DataGridTextColumn Header="Версия" Binding="{Binding DriverVersion}" Width="110"/>
+                        <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace LedovCompDoctor.App.Models
 {
@@ -49,7 +50,6 @@ namespace LedovCompDoctor.App.Models
         public double SizeKB { get; set; }
     }
 
-
     public class BsodEventInfo
     {
         public DateTime Timestamp { get; set; }
@@ -98,6 +98,7 @@ namespace LedovCompDoctor.App.Models
     public class OsInfo
     {
         public string OsName { get; set; } = "Windows";
+        public string Caption { get => OsName; set => OsName = value; }
         public string Version { get; set; } = "";
         public string BuildNumber { get; set; } = "";
         public string DisplayVersion { get; set; } = "";
@@ -109,6 +110,7 @@ namespace LedovCompDoctor.App.Models
         public string MotherboardManufacturer { get; set; } = "";
         public string MotherboardModel { get; set; } = "";
         public string BiosVersion { get; set; } = "";
+        public bool UacEnabled { get; set; } = true;
         public DateTime? InstallDate { get; set; }
     }
 
@@ -116,6 +118,17 @@ namespace LedovCompDoctor.App.Models
     {
         public CpuInfo Cpu { get; set; } = new();
         public RamInfo Ram { get; set; } = new();
+
+        // Convenience Accessors
+        public string CpuName => Cpu.Name;
+        public int CpuCores => Cpu.NumberOfCores;
+        public int CpuThreads => Cpu.NumberOfLogicalProcessors;
+        public double CpuTemperatureC => Cpu.TemperatureCelsius ?? 0;
+        public double TotalRamGB => Ram.TotalGigabytes;
+        public double AvailableRamGB => Ram.AvailableGigabytes;
+        public string MotherboardManufacturer { get; set; } = "";
+        public string MotherboardProduct { get; set; } = "";
+        public string BiosVersion { get; set; } = "";
     }
 
     public class CpuInfo
@@ -146,11 +159,28 @@ namespace LedovCompDoctor.App.Models
         public string PartNumber { get; set; } = "";
     }
 
+    public class SmartHealthInfo
+    {
+        public string DiskModel { get; set; } = "";
+        public string BusType { get; set; } = "NVMe / SATA";
+        public int HealthPercentage { get; set; } = 100;
+        public double TemperatureC { get; set; } = 38;
+        public int ReallocatedSectors { get; set; }
+        public int PendingSectors { get; set; }
+        public bool IsHealthy => ReallocatedSectors == 0 && PendingSectors == 0 && HealthPercentage >= 80;
+        public string OverallStatus => IsHealthy ? "ОК" : "ВНИМАНИЕ";
+    }
+
     public class DiskStorageInfo
     {
         public List<LogicalVolumeInfo> Volumes { get; set; } = new();
         public List<PhysicalDriveInfo> PhysicalDrives { get; set; } = new();
+        public List<SmartHealthInfo> SmartHealth { get; set; } = new();
         public string TrimStatus { get; set; } = "Unknown";
+
+        // Convenience Accessors
+        public double SystemDriveFreeGB => Volumes.FirstOrDefault(v => v.IsSystem || v.DriveLetter.StartsWith("C", StringComparison.OrdinalIgnoreCase))?.FreeGigabytes ?? 0;
+        public double JunkFilesSizeMB { get; set; }
     }
 
     public class LogicalVolumeInfo
@@ -169,9 +199,9 @@ namespace LedovCompDoctor.App.Models
     {
         public string DeviceId { get; set; } = "";
         public string Model { get; set; } = "";
-        public string MediaType { get; set; } = "Unknown"; // SSD / HDD / NVMe SSD
+        public string MediaType { get; set; } = "Unknown";
         public double SizeGigabytes { get; set; }
-        public string HealthStatus { get; set; } = "Healthy"; // Healthy / Warning / Unhealthy
+        public string HealthStatus { get; set; } = "Healthy";
         public bool PredictFailure { get; set; }
         public double? TemperatureCelsius { get; set; }
         public string BusType { get; set; } = "";
@@ -204,6 +234,7 @@ namespace LedovCompDoctor.App.Models
     public class StartupEntryInfo
     {
         public string Name { get; set; } = "";
+        public string ValueName { get => Name; set => Name = value; }
         public string Command { get; set; } = "";
         public string Location { get; set; } = "";
         public bool IsSuspicious { get; set; }
@@ -213,7 +244,9 @@ namespace LedovCompDoctor.App.Models
     {
         public string Name { get; set; } = "";
         public string Path { get; set; } = "";
+        public string TaskPath { get => Path; set => Path = value; }
         public string ActionExecutable { get; set; } = "";
+        public string ActionCommand { get => ActionExecutable; set => ActionExecutable = value; }
         public string Author { get; set; } = "";
         public string State { get; set; } = "";
     }

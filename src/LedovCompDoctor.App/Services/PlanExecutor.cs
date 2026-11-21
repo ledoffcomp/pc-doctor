@@ -648,7 +648,7 @@ if ($Count -gt 0) {
         #endregion
 
         #region Pre-Execution Backup
-        private async Task CreateRestorePointAsync(CancellationToken ct)
+        public async Task<bool> CreateRestorePointAsync(CancellationToken ct)
         {
             Log("Создание контрольной точки восстановления системы...");
             string sysDrive = QuarantineService.SystemDriveRoot;
@@ -663,9 +663,13 @@ if ($Count -gt 0) {
                 60000, ct);
 
             if (res.ExitCode == 0)
+            {
                 Log("✓ Точка восстановления успешно создана.");
-            else
-                Log($"⚠ Не удалось создать точку восстановления: {res.Output.Trim()}");
+                return true;
+            }
+
+            Log($"⚠ Не удалось создать точку восстановления: {res.Output.Trim()}");
+            return false;
         }
 
         private async Task ExportDriversAsync(string backupDir, CancellationToken ct)

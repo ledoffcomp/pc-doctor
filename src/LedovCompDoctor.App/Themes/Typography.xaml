@@ -1,0 +1,70 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Font Families with Fallbacks -->
+    <FontFamily x:Key="InterFont">Inter, Segoe UI Variable Display, Segoe UI, sans-serif</FontFamily>
+    <FontFamily x:Key="JetBrainsMonoFont">JetBrains Mono, Cascadia Mono, Consolas, Courier New, monospace</FontFamily>
+
+    <!-- Headline Large (24px SemiBold) -->
+    <Style x:Key="HeadlineLargeStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource InterFont}"/>
+        <Setter Property="FontSize" Value="24"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+    <!-- Headline Medium (18px SemiBold) -->
+    <Style x:Key="HeadlineMediumStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource InterFont}"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+    <!-- Headline Small (15px SemiBold) -->
+    <Style x:Key="HeadlineSmallStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource InterFont}"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+    <!-- Body Regular (13px Regular) -->
+    <Style x:Key="BodyRegularStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource InterFont}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+    <!-- Body Small (12px Regular) -->
+    <Style x:Key="BodySmallStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource InterFont}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+    </Style>
+
+    <!-- Monospace Label Large (13px Medium) -->
+    <Style x:Key="MonoLabelLargeStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource JetBrainsMonoFont}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+    <!-- Monospace Label Medium (11px Medium) -->
+    <Style x:Key="MonoLabelMediumStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource JetBrainsMonoFont}"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+    </Style>
+
+    <!-- Monospace Label Small (10px Medium) -->
+    <Style x:Key="MonoLabelSmallStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource JetBrainsMonoFont}"/>
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}"/>
+    </Style>
+</ResourceDictionary>

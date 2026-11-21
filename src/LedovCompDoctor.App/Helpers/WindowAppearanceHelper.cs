@@ -15,26 +15,26 @@ namespace LedovCompDoctor.App.Helpers
         [DllImport("dwmapi.dll", PreserveSig = true)]
         private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 
-        public static void ApplyLightOrangeThemeChrome(Window window)
+        public static void ApplyDarkTelemetryChrome(Window window)
         {
             try
             {
                 var hwnd = new WindowInteropHelper(window).Handle;
                 if (hwnd == IntPtr.Zero) return;
 
-                // Light mode chrome to match White & Orange UI
-                int useDark = 0;
+                // Strict Dark mode chrome to match Field Diagnostic Utility (#0F1319)
+                int useDark = 1;
                 DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, ref useDark, sizeof(int));
 
-                // Pure white title bar (#FFFFFF -> COLORREF 0x00FFFFFF)
-                int captionColor = 0x00FFFFFF;
+                // Obsidian title bar (#0A0E14 -> COLORREF 0x00140E0A)
+                int captionColor = 0x00140E0A;
                 DwmSetWindowAttribute(hwnd, DWMWA_CAPTION_COLOR, ref captionColor, sizeof(int));
 
-                // Charcoal title text (#18181B -> COLORREF 0x001B1818)
-                int textColor = 0x001B1818;
+                // Cyan / Bright Slate title text (#DFE2EB -> COLORREF 0x00EBE2DF)
+                int textColor = 0x00EBE2DF;
                 DwmSetWindowAttribute(hwnd, DWMWA_TEXT_COLOR, ref textColor, sizeof(int));
 
-                // Rounded corners on Windows 11
+                // Rounded corners on Windows 11 (2 = DWMWCP_ROUND)
                 int cornerPref = 2;
                 DwmSetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, ref cornerPref, sizeof(int));
             }

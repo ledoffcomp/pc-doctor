@@ -1,0 +1,150 @@
+<UserControl x:Class="LedovCompDoctor.App.Views.AiBridgeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:themes="clr-namespace:LedovCompDoctor.App.Themes">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Strip -->
+            <RowDefinition Height="*"/>    <!-- Split: Left Prompt Export vs Right JSON Plan Safety Gate -->
+            <RowDefinition Height="Auto"/> <!-- Bottom Execution Bar -->
+        </Grid.RowDefinitions>
+
+        <!-- Top Header Strip -->
+        <Border Grid.Row="0" Style="{StaticResource TelemetryCardStyle}" Padding="12" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="LEDOVCOMP AI BRIDGE // GOOGLE GEMINI 4 HYDROGEN" FontFamily="{StaticResource JetBrainsMonoFont}"
+                                   FontSize="11" Foreground="{StaticResource PrimaryAccentBrush}"/>
+                        <TextBlock Text=" | Безопасный ручной шлюз без API-ключей и VPN" FontFamily="{StaticResource JetBrainsMonoFont}"
+                                   FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="6,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Text="Интеллектуальный мост анализа и синтеза плана" Style="{StaticResource HeadlineMediumStyle}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Профиль:" FontSize="11" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <ComboBox x:Name="CmbProfile" Width="140" SelectedIndex="0" SelectionChanged="CmbProfile_SelectionChanged"
+                              Background="{StaticResource InsetWellDeepBrush}" Foreground="{StaticResource TextPrimaryBrush}">
+                        <ComboBoxItem Content="Универсальный"/>
+                        <ComboBoxItem Content="Игровой ПК"/>
+                        <ComboBoxItem Content="Офис / Бухгалтерия"/>
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Body: Two Columns -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5*"/>
+                <ColumnDefinition Width="5*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Prompt Generation -->
+            <Border Grid.Column="0" Style="{StaticResource TelemetryCardStyle}" Padding="12" Margin="0,0,6,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="1. СЖАТЫЙ СНИМОК СИСТЕМЫ И ПРОМПТ" FontFamily="{StaticResource JetBrainsMonoFont}"
+                                   FontSize="11" FontWeight="Bold" Foreground="{StaticResource PrimaryAccentBrush}"/>
+                        <TextBlock Grid.Column="1" x:Name="TxtPromptSize" Text="0 символов" FontFamily="{StaticResource JetBrainsMonoFont}"
+                                   FontSize="10" Foreground="{StaticResource TextMutedBrush}"/>
+                    </Grid>
+
+                    <TextBox Grid.Row="1" x:Name="TxtPromptContent" Style="{StaticResource TelemetryTextBoxStyle}"
+                             AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" IsReadOnly="True"/>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Style="{StaticResource PrimaryActionButtonStyle}" Margin="0,0,8,0" Click="BtnCopyPrompt_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Копировать в буфер" Margin="0,0,6,0"/>
+                                <Border Background="{StaticResource InsetWellDeepBrush}" CornerRadius="2" Padding="4,1">
+                                    <TextBlock Text="Ctrl+C" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="10" Foreground="{StaticResource PrimaryAccentBrush}"/>
+                                </Border>
+                            </StackPanel>
+                        </Button>
+                        <Button Content="Сохранить в report_prompt.txt" Style="{StaticResource SecondaryActionButtonStyle}" Click="BtnSavePromptFile_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Right: Import Plan and Safety Gate -->
+            <Border Grid.Column="1" Style="{StaticResource TelemetryCardStyle}" Padding="12" Margin="6,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="100"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="2. ВСТАВКА ОТВЕТА GEMINI И WHITELIST ШЛЮЗ" FontFamily="{StaticResource JetBrainsMonoFont}"
+                                   FontSize="11" FontWeight="Bold" Foreground="{StaticResource PrimaryAccentBrush}"/>
+                        <Button Grid.Column="1" Content="Вставить из буфера [Ctrl+V]" Style="{StaticResource SecondaryActionButtonStyle}"
+                                Height="24" Padding="6,0" Click="BtnPastePlan_Click"/>
+                    </Grid>
+
+                    <TextBox Grid.Row="1" x:Name="TxtGeminiInputJson" Style="{StaticResource TelemetryTextBoxStyle}"
+                             AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             ToolTip="Вставьте сюда ответ Gemini с markdown-блоком ```json ... ```" TextChanged="TxtGeminiInputJson_TextChanged"/>
+
+                    <TextBlock Grid.Row="2" Text="ВАЛИДИРОВАННЫЙ ПЛАН ЛЕЧЕНИЯ:" FontFamily="{StaticResource JetBrainsMonoFont}"
+                               FontSize="10" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,8,0,4"/>
+
+                    <DataGrid Grid.Row="3" x:Name="GridPlanActions" AutoGenerateColumns="False" CanUserAddRows="False"
+                              Background="{StaticResource InsetWellDeepBrush}" BorderBrush="{StaticResource BorderInsetBrush}"
+                              RowBackground="{StaticResource InsetWellDeepBrush}" AlternatingRowBackground="{StaticResource SurfaceCardBrush}"
+                              Foreground="{StaticResource TextPrimaryBrush}" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{StaticResource BorderInsetBrush}">
+                        <DataGrid.Columns>
+                            <DataGridCheckBoxColumn Header="Вкл" Binding="{Binding IsSelected}" Width="40"/>
+                            <DataGridTextColumn Header="Риск" Binding="{Binding RiskNormalized}" Width="75"/>
+                            <DataGridTextColumn Header="Действие" Binding="{Binding ActionDisplayName}" Width="150"/>
+                            <DataGridTextColumn Header="Целевой объект" Binding="{Binding Target}" Width="*"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding ExecutionStatus}" Width="95"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Bottom Execution Bar -->
+        <Border Grid.Row="2" Style="{StaticResource TelemetryCardStyle}" Padding="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <CheckBox x:Name="ChkRestorePoint" Content="Создать точку восстановления (VSS) перед стартом" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,16,0"/>
+                    <CheckBox x:Name="ChkExportDrivers" Content="Экспорт драйверов (pnputil)" IsChecked="True" Foreground="{StaticResource TextPrimaryBrush}"/>
+                </StackPanel>
+                <Button Grid.Column="1" x:Name="BtnExecutePlan" Style="{StaticResource PrimaryActionButtonStyle}" Click="BtnExecutePlan_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Выполнить выбранный план" Margin="0,0,8,0"/>
+                        <Border Background="{StaticResource InsetWellDeepBrush}" CornerRadius="2" Padding="4,1">
+                            <TextBlock Text="F5" FontFamily="{StaticResource JetBrainsMonoFont}" FontSize="10" Foreground="{StaticResource PrimaryAccentBrush}"/>
+                        </Border>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
