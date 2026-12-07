@@ -49,11 +49,7 @@ namespace LedovCompDoctor.App.Views
         }
 
         private void BtnResetNetworkStack_Click(object sender, RoutedEventArgs e) => ResetNetworkStackRequested?.Invoke();
-        private void BtnComplexNetTest_Click(object sender, RoutedEventArgs e)
-        {
-            ComplexNetTestRequested?.Invoke();
-            _ = RefreshNetworkDataAsync();
-        }
+        private void BtnComplexNetTest_Click(object sender, RoutedEventArgs e) => _ = RefreshNetworkDataAsync();
         private void BtnSetCloudflareDns_Click(object sender, RoutedEventArgs e) => SetDnsRequested?.Invoke("1.1.1.1", "1.0.0.1");
         private void BtnSetGoogleDns_Click(object sender, RoutedEventArgs e) => SetDnsRequested?.Invoke("8.8.8.8", "8.8.4.4");
         private void BtnSetQuad9Dns_Click(object sender, RoutedEventArgs e) => SetDnsRequested?.Invoke("9.9.9.9", "149.112.112.112");
@@ -62,3 +58,4 @@ namespace LedovCompDoctor.App.Views
         private void BtnPingCloudflare_Click(object sender, RoutedEventArgs e) => _ = RefreshNetworkDataAsync();
     }
 }
+

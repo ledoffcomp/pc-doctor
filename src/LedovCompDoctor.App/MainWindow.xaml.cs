@@ -295,10 +295,9 @@ namespace LedovCompDoctor.App
 
             try
             {
-                var snap = await _diagnosticsService.CollectFullSnapshotAsync(ct);
+                var snap = await _diagnosticsService.CreateSnapshotAsync(ct);
                 var sec = await _securityScanService.RunSecurityScanAsync(ct);
                 snap.Security = sec;
-                snap.Health = DiagnosticsService.CalculateHealthScore(snap);
 
                 _snapshot = snap;
                 BroadcastSnapshot();
