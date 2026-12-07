@@ -280,7 +280,16 @@ namespace LedovCompDoctor.App
             ViewAiBridge.ExecutePlanRequested += async (actions, restorePoint, exportDrivers) =>
             {
                 NavDashboard.IsChecked = true;
-                await _planExecutor.ExecutePlanAsync(actions, restorePoint, exportDrivers, _snapshot);
+                bool completed = await _planExecutor.ExecutePlanAsync(actions, restorePoint, exportDrivers, _snapshot);
+                if (!completed)
+                {
+                    MessageBox.Show(
+                        "Выполнение плана остановлено: не удалось создать точку восстановления Windows. Изменения системы не применялись.",
+                        "Безопасность",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
                 await RunFullAuditAsync();
             };
         }
@@ -295,7 +304,7 @@ namespace LedovCompDoctor.App
 
             try
             {
-                var snap = await _diagnosticsService.CreateSnapshotAsync(ct);
+                var snap = await _diagnosticsService.CollectFullSnapshotAsync(ct);
                 var sec = await _securityScanService.RunSecurityScanAsync(ct);
                 snap.Security = sec;
 

@@ -19,6 +19,22 @@ namespace LedovCompDoctor.App.Services
         public event Action<string>? LogMessage;
         public event Action<int, int, string>? ActionProgressUpdated;
 
+        private readonly Func<CancellationToken, Task<bool>>? _restorePointOverride;
+        private readonly Func<AiAction, string, string, SystemSnapshot?, CancellationToken, Task<ExecutionResult>>? _singleActionOverride;
+
+        public PlanExecutor() { }
+
+        internal PlanExecutor(
+            Func<CancellationToken, Task<bool>>? restorePointOverride,
+            Func<AiAction, string, string, SystemSnapshot?, CancellationToken, Task<ExecutionResult>>? singleActionOverride = null)
+        {
+            _restorePointOverride = restorePointOverride;
+            _singleActionOverride = singleActionOverride;
+        }
+
+        internal static bool IsProtectedService(string? serviceName) =>
+            !string.IsNullOrWhiteSpace(serviceName) && ProtectedServices.Contains(serviceName.Trim());
+
         private static readonly Regex SafePackageIdRegex = new(@"^[a-zA-Z0-9][a-zA-Z0-9._-]{1,120}$", RegexOptions.Compiled);
         private static readonly Regex SafeServiceNameRegex = new(@"^[a-zA-Z0-9._\-\s]{1,120}$", RegexOptions.Compiled);
         private static readonly Regex SafeTaskPathRegex = new(@"^[a-zA-Z0-9\\/_.\-\s\(\)А-Яа-яЁё]{1,220}$", RegexOptions.Compiled);
@@ -47,12 +63,6 @@ namespace LedovCompDoctor.App.Services
             Log($"=== НАЧАЛО ВЫПОЛНЕНИЯ ПЛАНА ЛЕЧЕНИЯ И ОПТИМИЗАЦИИ ===");
             Log($"Сессия: {sessionTimestamp}");
 
-            if (createRestorePoint)
-                await CreateRestorePointAsync(cancellationToken);
-
-            if (exportDrivers)
-                await ExportDriversAsync(backupDir, cancellationToken);
-
             var selectedActions = actions.Where(a => a.IsSelected).ToList();
             int total = selectedActions.Count;
             Log($"Выбрано действий для выполнения: {total}");
@@ -62,6 +72,27 @@ namespace LedovCompDoctor.App.Services
                 Log("Нет выбранных действий для выполнения.");
                 return true;
             }
+
+            if (createRestorePoint)
+            {
+                bool restoreCreated = await (_restorePointOverride != null
+                    ? _restorePointOverride(cancellationToken)
+                    : CreateRestorePointAsync(cancellationToken));
+
+                if (!restoreCreated)
+                {
+                    Log("✗ ОСТАНОВКА ПЛАНА: Не удалось создать точку восстановления Windows. Изменения системы отменены.");
+                    foreach (var act in selectedActions)
+                    {
+                        act.ExecutionStatus = "Отменено";
+                        act.ExecutionLog = "Отменено: не удалось создать точку восстановления системы.";
+                    }
+                    return false;
+                }
+            }
+
+            if (exportDrivers)
+                await ExportDriversAsync(backupDir, cancellationToken);
 
             for (int i = 0; i < total; i++)
             {
@@ -86,7 +117,9 @@ namespace LedovCompDoctor.App.Services
 
                 try
                 {
-                    var result = await ExecuteSingleActionAsync(action, backupDir, quarantineDir, snapshot, cancellationToken);
+                    var result = _singleActionOverride != null
+                        ? await _singleActionOverride(action, backupDir, quarantineDir, snapshot, cancellationToken)
+                        : await ExecuteSingleActionAsync(action, backupDir, quarantineDir, snapshot, cancellationToken);
                     action.ExecutionStatus = result.Success ? "Успешно" : "Ошибка";
                     action.ExecutionLog = result.Message;
                     Log(result.Success ? $"✓ УСПЕШНО: {result.Message}" : $"✗ ОШИБКА: {result.Message}");
@@ -118,8 +151,12 @@ namespace LedovCompDoctor.App.Services
         {
             if (actionType.Equals("create_restore_point", StringComparison.OrdinalIgnoreCase))
             {
-                await CreateRestorePointAsync(ct);
-                return new ExecutionResult(true, "Команда создания точки восстановления выполнена.");
+                bool ok = await (_restorePointOverride != null
+                    ? _restorePointOverride(ct)
+                    : CreateRestorePointAsync(ct));
+                return new ExecutionResult(ok, ok
+                    ? "Точка восстановления успешно создана."
+                    : "Не удалось создать точку восстановления Windows.");
             }
 
             if (actionType.Equals("export_drivers", StringComparison.OrdinalIgnoreCase))

@@ -85,13 +85,16 @@ namespace LedovCompDoctor.App.Models
         }
 
         [JsonIgnore]
-        public bool IsHighRisk => string.Equals(Risk, "high", StringComparison.OrdinalIgnoreCase);
+        public ActionRiskLevel EffectiveRiskLevel => ActionRiskPolicy.EvaluateEffectiveRisk(ActionType, Risk);
 
         [JsonIgnore]
-        public string RiskNormalized => Risk?.Trim().ToUpperInvariant() switch
+        public bool IsHighRisk => EffectiveRiskLevel == ActionRiskLevel.High;
+
+        [JsonIgnore]
+        public string RiskNormalized => EffectiveRiskLevel switch
         {
-            "HIGH" => "HIGH",
-            "MEDIUM" => "MEDIUM",
+            ActionRiskLevel.High => "HIGH",
+            ActionRiskLevel.Medium => "MEDIUM",
             _ => "LOW"
         };
 
@@ -149,6 +152,119 @@ namespace LedovCompDoctor.App.Models
         public static bool IsAllowed(string? actionType)
         {
             return !string.IsNullOrWhiteSpace(actionType) && AllowedActions.Contains(actionType.Trim());
+        }
+    }
+
+    public enum ActionRiskLevel
+    {
+        Low = 0,
+        Medium = 1,
+        High = 2
+    }
+
+    /// <summary>
+    /// Локальная политика безопасности: определяет минимальный уровень риска по типу действия,
+    /// не позволяя ИИ-модели занизить риск в JSON-ответе.
+    /// </summary>
+    public static class ActionRiskPolicy
+    {
+        private static readonly HashSet<string> HighRiskActions = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "disable_service",
+            "quarantine_file",
+            "clean_hosts_file",
+            "run_adwcleaner_clean",
+            "reset_network_stack",
+            "repair_system_files",
+            "update_drivers_wu"
+        };
+
+        private static readonly HashSet<string> MediumRiskActions = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "remove_startup_entry",
+            "disable_scheduled_task",
+            "winget_install_or_upgrade",
+            "set_power_plan",
+            "optimize_disk",
+            "restart_print_spooler"
+        };
+
+        public static ActionRiskLevel GetMinimumRisk(string? actionType)
+        {
+            if (!ActionTypeWhitelist.IsAllowed(actionType))
+                return ActionRiskLevel.High;
+
+            string normalized = actionType!.Trim();
+            if (HighRiskActions.Contains(normalized))
+                return ActionRiskLevel.High;
+            if (MediumRiskActions.Contains(normalized))
+                return ActionRiskLevel.Medium;
+
+            return ActionRiskLevel.Low;
+        }
+
+        public static ActionRiskLevel ParseAiRisk(string? risk) =>
+            risk?.Trim().ToLowerInvariant() switch
+            {
+                "high" => ActionRiskLevel.High,
+                "medium" => ActionRiskLevel.Medium,
+                _ => ActionRiskLevel.Low
+            };
+
+        public static ActionRiskLevel EvaluateEffectiveRisk(string? actionType, string? aiRisk)
+        {
+            var minRisk = GetMinimumRisk(actionType);
+            var modelRisk = ParseAiRisk(aiRisk);
+            return (ActionRiskLevel)Math.Max((int)minRisk, (int)modelRisk);
+        }
+
+        public static bool ShouldSelectByDefault(AiAction action)
+        {
+            if (action == null) return false;
+            return ActionTypeWhitelist.IsAllowed(action.ActionType)
+                && EvaluateEffectiveRisk(action.ActionType, action.Risk) != ActionRiskLevel.High;
+        }
+    }
+
+    public static class AiActionPlanParser
+    {
+        public static string ExtractJson(string text)
+        {
+            var match = System.Text.RegularExpressions.Regex.Match(
+                text ?? string.Empty,
+                @"```(?:json)?\s*([\s\S]*?)\s*```",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+            return match.Success ? match.Groups[1].Value : (text ?? string.Empty);
+        }
+
+        public static bool TryParsePlan(string raw, out AiActionPlan? plan)
+        {
+            plan = null;
+            if (string.IsNullOrWhiteSpace(raw))
+                return false;
+
+            string json = ExtractJson(raw);
+            try
+            {
+                plan = System.Text.Json.JsonSerializer.Deserialize<AiActionPlan>(
+                    json,
+                    new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+                if (plan == null)
+                    return false;
+
+                foreach (var action in plan.Actions)
+                {
+                    action.IsSelected = ActionRiskPolicy.ShouldSelectByDefault(action);
+                }
+
+                return true;
+            }
+            catch
+            {
+                plan = null;
+                return false;
+            }
         }
     }
 }

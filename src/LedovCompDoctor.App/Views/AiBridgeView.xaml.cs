@@ -91,35 +91,14 @@ namespace LedovCompDoctor.App.Views
             string raw = TxtGeminiInputJson.Text;
             if (string.IsNullOrWhiteSpace(raw)) return;
 
-            string json = ExtractJson(raw);
-            try
+            if (AiActionPlanParser.TryParsePlan(raw, out var plan) && plan != null)
             {
-                var plan = System.Text.Json.JsonSerializer.Deserialize<AiActionPlan>(json, new System.Text.Json.JsonSerializerOptions
+                _actions.Clear();
+                foreach (var action in plan.Actions)
                 {
-                    PropertyNameCaseInsensitive = true
-                });
-
-                if (plan != null)
-                {
-                    _actions.Clear();
-                    foreach (var action in plan.Actions)
-                    {
-                        // High risk actions disabled by default as per safety rule
-                        action.IsSelected = !action.IsHighRisk;
-                        _actions.Add(action);
-                    }
+                    _actions.Add(action);
                 }
             }
-            catch
-            {
-                // Incomplete JSON typing, ignore
-            }
-        }
-
-        private static string ExtractJson(string text)
-        {
-            var match = Regex.Match(text, @"```(?:json)?\s*([\s\S]*?)\s*```", RegexOptions.IgnoreCase);
-            return match.Success ? match.Groups[1].Value : text;
         }
 
         private void BtnExecutePlan_Click(object sender, RoutedEventArgs e)

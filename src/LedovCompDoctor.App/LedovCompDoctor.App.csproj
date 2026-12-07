@@ -35,4 +35,8 @@
     <EmbeddedResource Include="Assets\adwcleaner.exe" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="LedovCompDoctor.Tests" />
+  </ItemGroup>
+
 </Project>
